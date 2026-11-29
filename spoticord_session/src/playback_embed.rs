@@ -636,7 +636,7 @@ fn build_embed(
                 format!(
                     "[{}](https://open.spotify.com/artist/{})",
                     artist.name,
-                    artist.id.to_id().unwrap_or_default()
+                    artist.id.to_id()
                 )
             })
             .collect::<Vec<_>>()

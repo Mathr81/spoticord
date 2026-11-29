@@ -34,7 +34,7 @@ impl PlaybackInfo {
     }
 
     pub fn track_id_string(&self) -> String {
-        self.audio_item.track_id.to_id().unwrap_or_default()
+        self.audio_item.track_id.to_id()
     }
 
     pub fn name(&self) -> String {

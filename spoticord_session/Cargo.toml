@@ -16,8 +16,8 @@ librespot = { version = "0.8.0", default-features = false, features = [
     "rustls-tls-webpki-roots",
 ] }
 serenity = "0.12.2"
-songbird = "0.6.0"
+songbird = "0.6.1"
 anyhow = "1.0.93"
 log = "0.4.22"
-poise = "0.6.1"
+poise = "0.7.1"
 thiserror = "2.0.3"

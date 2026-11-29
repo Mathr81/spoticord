@@ -10,9 +10,9 @@
 # Builder
 #
 # Pin the Debian base to bookworm so the binary links against the same glibc as
-# the `debian:bookworm-slim` runtime below. Using the default `rust:1.94-slim`
+# the `debian:bookworm-slim` runtime below. Using the default `rust:1.100-slim`
 # (newer Debian) produces a binary that needs a glibc the runtime doesn't have.
-FROM --platform=linux/amd64 rust:1.94-slim-bookworm AS builder
+FROM --platform=linux/amd64 rust:1.100-slim-bookworm AS builder
 
 WORKDIR /app
 

@@ -35,9 +35,7 @@ pub fn framework_opts() -> FrameworkOptions<Data, anyhow::Error> {
             commands::music::repeat(),
             commands::music::seek(),
         ],
-        event_handler: |ctx, event, framework, data| {
-            Box::pin(event_handler(ctx, event, framework, data))
-        },
+        event_handler: |framework, event| Box::pin(event_handler(framework, event)),
         ..Default::default()
     }
 }
@@ -79,10 +77,8 @@ pub async fn setup(
 }
 
 async fn event_handler(
-    ctx: &serenity_prelude::Context,
+    framework: FrameworkContext<'_, Data, anyhow::Error>,
     event: &FullEvent,
-    _framework: FrameworkContext<'_, Data, anyhow::Error>,
-    _data: &Data,
 ) -> Result<()> {
     if let FullEvent::Ready { data_about_bot } = event {
         if let Some(shard) = data_about_bot.shard {
@@ -92,7 +88,9 @@ async fn event_handler(
             );
         }
 
-        ctx.set_activity(Some(ActivityData::listening(spoticord_config::MOTD)));
+        framework
+            .serenity_context
+            .set_activity(Some(ActivityData::listening(spoticord_config::MOTD)));
     }
 
     Ok(())

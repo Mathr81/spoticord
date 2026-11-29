@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+- Updated librespot to a pinned commit of its `dev` branch (`15e02e8`), which
+  adds unreleased fixes on top of 0.8.0, including falling back to the next CDN
+  URL when one doesn't stream audio.
+- Updated poise to 0.7, songbird to 0.6.1 and all other locked dependencies.
+- Builds now use Rust 1.100; the minimum supported version is 1.89.
+
 ## 3.4.0 | July 8th 2026
 
 - **`/play` and `/queue` now work through your own Spotify app.** Spotify blocks

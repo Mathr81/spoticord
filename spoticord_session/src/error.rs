@@ -15,13 +15,19 @@ pub enum Error {
     AlreadyActive,
 
     #[error(transparent)]
-    Serenity(#[from] serenity::Error),
+    Serenity(Box<serenity::Error>),
 
     #[error(transparent)]
     JoinError(#[from] songbird::error::JoinError),
 
     #[error(transparent)]
     Librespot(#[from] librespot::core::Error),
+}
+
+impl From<serenity::Error> for Error {
+    fn from(why: serenity::Error) -> Self {
+        Self::Serenity(Box::new(why))
+    }
 }
 
 pub type Result<T> = ::core::result::Result<T, Error>;

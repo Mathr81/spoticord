@@ -2,7 +2,7 @@
 name = "spoticord"
 version = "3.4.0"
 edition = "2021"
-rust-version = "1.83.0"
+rust-version = "1.89.0"
 
 [[bin]]
 name = "spoticord"
@@ -32,11 +32,15 @@ anyhow = "1.0.93"
 dotenvy = "0.15.7"
 env_logger = "0.11.5"
 log = "0.4.22"
-poise = "0.6.1"
+poise = "0.7.1"
 serenity = "0.12.2"
-songbird = "0.6.0"
+songbird = "0.6.1"
 tokio = { version = "1.41.1", features = ["full"] }
 rustls = { version = "0.23.16", features = ["aws-lc-rs"] }
+
+# Unreleased fixes on top of 0.8.0 (e.g. CDN fallback). Remove once the next librespot release is out.
+[patch.crates-io]
+librespot = { git = "https://github.com/librespot-org/librespot", rev = "15e02e86c72d96dd39d548e3749f00abe39ffdde" }
 
 [profile.release]
 opt-level = 3
